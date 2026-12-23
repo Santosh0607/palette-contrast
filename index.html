@@ -29,8 +29,15 @@
 </section>
 </div>
 <section class="palette">
-<div class="bar"><h2>Palette explorer</h2><select id="presets" aria-label="Palette"><option>Bookshop</option><option>Lakefront</option><option>Midnight</option></select></div>
+<div class="bar"><h2>Palette explorer</h2><select id="presets" aria-label="Palette"><option>Bookshop</option><option>Lakefront</option><option>Midnight</option><option value="" disabled hidden>Imported palette</option></select></div>
 <p>Choose a row for text and a column for its background. Each cell shows the contrast ratio. A check marks pairs that meet your selected target.</p>
+<form id="import-palette">
+<label for="swatches">Import a palette</label>
+<p id="swatches-help">Paste 2–12 distinct hex colors separated by spaces, commas or new lines.</p>
+<textarea id="swatches" rows="2" spellcheck="false" aria-describedby="swatches-help swatches-error" placeholder="#fff, #345, #f42"></textarea>
+<div id="swatches-error" role="alert"></div>
+<button type="submit">Replace palette</button>
+</form>
 <div id="grid"></div>
 <div class="bar"><button id="download">Download palette CSS ↓</button><button id="add">Save current colors</button></div>
 <div id="feedback" role="status"></div>

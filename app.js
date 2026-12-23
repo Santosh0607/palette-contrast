@@ -113,6 +113,25 @@ $('swap').onclick = () => {
 $('target').onchange = update
 $('copy').oninput = e => { $('sample').textContent = e.target.value }
 $('presets').onchange = loadPalette
+$('import-palette').onsubmit = event => {
+  event.preventDefault()
+  const input = $('swatches')
+  let next
+  try {
+    next = parsePalette(input.value)
+  } catch (error) {
+    input.setAttribute('aria-invalid','true')
+    $('swatches-error').textContent = error.message
+    input.focus()
+    return
+  }
+  input.removeAttribute('aria-invalid')
+  $('swatches-error').textContent = ''
+  palette = next
+  $('presets').value = ''
+  setPair(palette[0],palette[1])
+  $('feedback').textContent = 'Replaced the palette with '+palette.length+' colors.'
+}
 $('add').onclick = () => {
   const next = [...new Set([...palette,ink,paper])]
   if (next.length > 12) {

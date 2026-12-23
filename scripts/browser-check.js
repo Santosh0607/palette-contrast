@@ -61,6 +61,17 @@ addEventListener('load', () => {
     check(find('grid').querySelectorAll('button').length === 49, 'Palette extended')
     click('download')
     check(savedFile === 'inkpair.css' && bytes > 90, 'Stylesheet export')
+    change(find('swatches'),'#fff, #345, #f42')
+    check(find('grid').querySelectorAll('button').length === 49, 'Pasting does not replace the palette')
+    find('import-palette').requestSubmit()
+    check(find('grid').querySelectorAll('button').length === 9 &&
+      find('pair').textContent === '#FFFFFF / #334455', 'Imported palette and preview')
+    change(find('swatches'),'#000, #000000')
+    find('import-palette').requestSubmit()
+    check(find('swatches-error').textContent.includes('Entry 2 repeats entry 1') &&
+      find('grid').querySelectorAll('button').length === 9, 'Invalid import leaves the palette intact')
+    select('presets','Bookshop')
+    check(find('grid').querySelectorAll('button').length === 36, 'Preset still works after import')
     fits()
     document.body.dataset.check = 'passed'
   } catch (error) {

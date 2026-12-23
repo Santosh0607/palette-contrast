@@ -9,6 +9,28 @@ function hex(input) {
   if (s.length === 3) s = [...s].map(c => c+c).join('')
   return '#' + s
 }
+function parsePalette(input) {
+  const entries = input.split(/[\s,]+/).filter(Boolean)
+  if (entries.length < 2 || entries.length > 12) throw new Error('Enter 2 to 12 distinct colors.')
+  const positions = new Map()
+  const errors = []
+  entries.forEach((entry,i) => {
+    let color
+    try {
+      color = hex(entry)
+    } catch {
+      errors.push('Entry '+(i+1)+' is not a three- or six-digit hex color.')
+      return
+    }
+    if (positions.has(color)) {
+      errors.push('Entry '+(i+1)+' repeats entry '+positions.get(color)+' ('+color+').')
+    } else {
+      positions.set(color,i+1)
+    }
+  })
+  if (errors.length) throw new Error(errors.join(' '))
+  return [...positions.keys()]
+}
 function channels(color) {
   return hex(color).slice(1).match(/../g).map(x=>parseInt(x,16))
 }
@@ -40,4 +62,4 @@ function suggest(foreground, background, target) {
   }
   return null
 }
-if (typeof module !== 'undefined') module.exports = {hex,luminance,ratio,passes,suggest}
+if (typeof module !== 'undefined') module.exports = {hex,parsePalette,luminance,ratio,passes,suggest}

@@ -31,6 +31,7 @@ Large means at least 18 pt regular or 14 pt bold. Read the W3C guidance for [min
 - Only opaque three- and six-digit sRGB hex codes are supported. Check images, transparency and typography in their actual context.
 - Suggestions mix the foreground toward black or white in equal RGB steps. They are simple alternatives. Sometimes the background must change to reach 7 to 1.
 - The checkmarks in the matrix use your selected target. Each cell's own label is automatically rendered in black or white for readability.
+- To import your own palette, paste 2–12 distinct hex colors (for example, `#fff, #345, #f42`) into **Import a palette**, then choose **Replace palette**. The first two colors become the preview pair; an invalid list leaves the current palette unchanged.
 - You can add colors up to 12 per session. Download your CSS before switching presets or closing the page.
 
 ## Contributions welcome

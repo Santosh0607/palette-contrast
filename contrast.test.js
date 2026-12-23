@@ -1,7 +1,7 @@
 'use strict'
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const {hex,luminance,ratio,passes,suggest} = require('./contrast')
+const {hex,parsePalette,luminance,ratio,passes,suggest} = require('./contrast')
 
 test('Normalize short and long sRGB codes', () => {
   assert.equal(hex(' #fC0 '),'#FFCC00')
@@ -9,6 +9,21 @@ test('Normalize short and long sRGB codes', () => {
 })
 test('Reject missing channels, transparency and CSS expressions', () => {
   for (const s of ['#abcd','#ffffff80','blue','rgb(0,0,0)','12g','',null]) assert.throws(()=>hex(s))
+})
+test('Parse a mixed list in the order supplied', () => {
+  assert.deepEqual(parsePalette(' #fff, 345\n#F42 '),['#FFFFFF','#334455','#FF4422'])
+  assert.deepEqual(parsePalette('ff0000\t00ff00'),['#FF0000','#00FF00'])
+})
+test('Report invalid and repeated entries after normalization', () => {
+  assert.throws(()=>parsePalette('#fff, nope, FFFFFF, #abc8'),
+    /Entry 2.*Entry 3 repeats entry 1.*Entry 4/)
+})
+test('Accept 2 through 12 entries only', () => {
+  const colors = Array.from({length:13},(_,i)=>i.toString(16).padStart(6,'0'))
+  assert.equal(parsePalette(colors.slice(0,12).join(',')).length,12)
+  for (const s of ['', ' , ', '#123', colors.join(' ')]) {
+    assert.throws(()=>parsePalette(s),/2 to 12/)
+  }
 })
 test('Black, white and primary values', () => {
   assert.equal(ratio('#000','#fff'),21)
