@@ -55,7 +55,22 @@ addEventListener('load', () => {
     change(find('copy'),'<em>Hello</em>')
     check(find('sample').textContent === '<em>Hello</em>', 'Literal preview')
     select('presets','Midnight')
-    find('grid').querySelectorAll('button')[22].click()
+    // Keyboard/button activation has detail 0. Keep focus on the visible rebuilt cell.
+    const cell = find('grid').querySelectorAll('button')[33]
+    cell.scrollIntoView({block:'center',inline:'nearest'})
+    cell.focus()
+    // A just-tabbed cell can straddle the right edge of the scrolling grid.
+    find('grid').scrollLeft = 0
+    cell.click()
+    const selected = find('grid').querySelector('[aria-pressed=true]')
+    const bounds = selected.getBoundingClientRect()
+    const grid = find('grid').getBoundingClientRect()
+    check(document.activeElement === selected && bounds.top >= 0 && bounds.bottom <= innerHeight &&
+      bounds.left >= grid.left && bounds.right <= grid.right,
+      'Keyboard selection keeps the active palette cell visible')
+    selected.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1}))
+    const preview = find('preview').getBoundingClientRect()
+    check(preview.top < innerHeight && preview.bottom > 0, 'Pointer selection still reveals the preview')
     change(find('ink'),'#aabbcc')
     click('add')
     check(find('grid').querySelectorAll('button').length === 49, 'Palette extended')
@@ -86,7 +101,7 @@ try {
   const page = fs.readFileSync(path.join(root,'index.html'),'utf8')
   const filename = path.join(temp,'index.html')
   fs.writeFileSync(filename, page.replace('</body>',injected+'</body>'))
-  for (const width of [390,1280]) {
+  for (const width of [320,390,1280]) {
     const html = execFileSync(process.env.CHROME_BIN || 'google-chrome', [
       '--headless','--disable-background-networking','--no-first-run','--disable-dev-shm-usage',
       '--user-data-dir='+path.join(temp,'profile-'+width),'--window-size='+width+',900',

@@ -92,10 +92,13 @@ function matrix(target) {
       btn.style.color = ratio('#000',bg) > ratio('#fff',bg) ? '#000' : '#fff'
       btn.setAttribute('aria-pressed',fg === ink && bg === paper)
       btn.setAttribute('aria-label',fg+' on '+bg+', '+value.toFixed(2)+', '+(good?'meets':'below')+' target')
-      btn.onclick = () => {
+      btn.onclick = event => {
+        const pointer = event.detail > 0
         setPair(fg,bg)
-        $('grid').querySelector('[aria-pressed=true]').focus({preventScroll:true})
-        $('preview').scrollIntoView({block:'nearest'})
+        const selected = $('grid').querySelector('[aria-pressed=true]')
+        selected.focus({preventScroll:true})
+        if (pointer) $('preview').scrollIntoView({block:'nearest'})
+        else selected.scrollIntoView({block:'nearest',inline:'center'})
       }
       row.insertCell().append(btn)
     }
