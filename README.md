@@ -1,12 +1,12 @@
 # Inkpair
 
-Pick two colors or explore every text and background combination in a six-color palette. See a live specimen, check AA and AAA text contrast, try a suggested text color and export CSS custom properties.
+Try text on different backgrounds before settling on a palette. Inkpair has a live type specimen, AA and AAA contrast checks, and a matrix of every pair in the six-color presets or your own palette. Try a suggested text color, then export your palette as CSS custom properties.
 
 ![Bookshop colors with a text contrast ratio of 9.75 to 1](example.svg)
 
 **[Download the project](https://github.com/Santosh0607/palette-contrast/archive/refs/heads/main.zip)** · [Open issues](https://github.com/Santosh0607/palette-contrast/issues) · [Contribute](CONTRIBUTING.md)
 
-Extract the archive and open `index.html` in a modern browser. No package installation, server, sign-in or external data service is required.
+Unzip the download and open `index.html` in a modern browser. The app runs locally; there are no packages to install, servers to run, accounts or external data services.
 
 ## Try a tricky pair
 
@@ -34,11 +34,11 @@ Large means at least 18 pt regular or 14 pt bold. Read the W3C guidance for [min
 - To import your own palette, paste 2–12 distinct hex colors (for example, `#fff, #345, #f42`) into **Import a palette**, then choose **Replace palette**. The first two colors become the preview pair; an invalid list leaves the current palette unchanged.
 - You can add colors up to 12 per session. Download your CSS before switching presets or closing the page.
 
-## Contributions welcome
+## Contributing
 
-We welcome reproducible color cases, keyboard navigation improvements and ways to bring existing palettes into the checker. Include the two colors and the intended text size.
+If a contrast result looks wrong, include the two hex colors and the intended text size in your report. Improvements to keyboard navigation and palette imports are welcome too.
 
-[Browse open issues](https://github.com/Santosh0607/palette-contrast/issues?q=is%3Aissue+is%3Aopen) and [check open pull requests](https://github.com/Santosh0607/palette-contrast/pulls) before starting. If you found a new problem, [report it with steps to reproduce](https://github.com/Santosh0607/palette-contrast/issues/new).
+Check the [open issues](https://github.com/Santosh0607/palette-contrast/issues?q=is%3Aissue+is%3Aopen) and [open pull requests](https://github.com/Santosh0607/palette-contrast/pulls) before starting. For a new problem, [open an issue with steps to reproduce](https://github.com/Santosh0607/palette-contrast/issues/new).
 
 ## Development
 
