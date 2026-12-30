@@ -28,6 +28,19 @@ addEventListener('load', () => {
   try {
     fits()
     check(find('grid').querySelectorAll('button').length === 36, 'Palette matrix')
+    // Export and save come before every contrast-cell button in the natural tab order.
+    const paletteActionsPrecedeMatrix = () => {
+      const paletteButtons = [...find('grid').closest('.palette').querySelectorAll('button')]
+      const replace = find('import-palette').querySelector('button')
+      const start = paletteButtons.indexOf(replace)
+      check(start >= 0 && paletteButtons[start+1] === find('download') &&
+        paletteButtons[start+2] === find('add') &&
+        paletteButtons[start+3] === find('grid').querySelector('button') &&
+        [replace, find('download'), find('add'), paletteButtons[start+3]].every(button =>
+          !button.disabled && button.tabIndex === 0),
+        'Export and save follow Replace palette before the matrix')
+    }
+    paletteActionsPrecedeMatrix()
     change(find('paper'),'#fff')
     const note = find('rounding-note')
     check(note && find('score').contains(note) &&
@@ -85,6 +98,12 @@ addEventListener('load', () => {
     find('import-palette').requestSubmit()
     check(find('swatches-error').textContent.includes('Entry 2 repeats entry 1') &&
       find('grid').querySelectorAll('button').length === 9, 'Invalid import leaves the palette intact')
+    change(find('swatches'),'#fff, #000, #f42, #345, #123, #abc, #456, #890, #654, #a12, #29f, #739')
+    find('import-palette').requestSubmit()
+    check(find('grid').querySelectorAll('button').length === 144, 'Full palette matrix')
+    paletteActionsPrecedeMatrix()
+    click('download')
+    check(savedFile === 'inkpair.css' && bytes > 250, 'Full palette stylesheet export')
     select('presets','Bookshop')
     check(find('grid').querySelectorAll('button').length === 36, 'Preset still works after import')
     fits()
